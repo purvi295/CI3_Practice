@@ -1,0 +1,25 @@
+services:
+  db:
+    image: mysql:5.7
+    container_name: ci3-dummy-app-db
+    restart: unless-stopped
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-ci3_dummy_app}
+    volumes:
+      - db_data:/var/lib/mysql
+
+  web:
+    image: ${DOCKER_IMAGE:-purvi294/ci3-dummy-app:latest}
+    build: .
+    container_name: ci3-dummy-app-web
+    restart: unless-stopped
+    ports:
+      - "${HOST_PORT:-8080}:80"
+    depends_on:
+      - db
+
+volumes:
+  db_data:
