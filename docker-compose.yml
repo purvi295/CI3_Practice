@@ -3,8 +3,6 @@ services:
     image: mysql:5.7
     container_name: ci3-dummy-app-db
     restart: unless-stopped
-    ports:
-      - "3306:3306"
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
       MYSQL_DATABASE: ${MYSQL_DATABASE:-ci3_dummy_app}
