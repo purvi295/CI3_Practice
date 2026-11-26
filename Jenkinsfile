@@ -21,7 +21,7 @@ pipeline {
         DEPLOY_SERVER_USER = 'shrungi'
         DEPLOY_SERVER_HOST = '127.0.0.1'                       // Localhost or remote server IP
         DEPLOY_PATH        = '/home/shrungi/ci3-dummy-app-deploy'
-        APP_PORT           = '8080'                            // External port exposed on host (PC)
+        APP_PORT           = '9090'                            // External port exposed on host (PC)
     }
 
     options {
