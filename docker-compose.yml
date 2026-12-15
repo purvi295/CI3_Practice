@@ -21,5 +21,18 @@ services:
     depends_on:
       - db
 
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: ci3-dummy-app-pma
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_USER: root
+      PMA_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+    depends_on:
+      - db
+
 volumes:
   db_data:
