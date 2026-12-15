@@ -11,7 +11,9 @@ services:
 
   web:
     image: ${DOCKER_IMAGE:-purvi294/ci3-dummy-app:latest}
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
     container_name: ci3-dummy-app-web
     restart: unless-stopped
     ports:
